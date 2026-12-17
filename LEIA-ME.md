@@ -1,6 +1,6 @@
 # Corre, Idezin!
 
-Jogo de letra e palavra da Missão Ide ao Sertão. Etapas 1 e 2: salas e rodadas.
+Jogo de letra e palavra da Missão Ide ao Sertão. Etapas 1 a 4: salas, rodadas, votação e pódio.
 
 ## O que tem aqui
 
@@ -22,7 +22,7 @@ Jogo de letra e palavra da Missão Ide ao Sertão. Etapas 1 e 2: salas e rodadas
 4. **GitHub:** crie um repositório, envie o conteúdo desta pasta (com o `index.html` na raiz) e ligue o GitHub Pages em Settings > Pages.
 5. **Teste:** abra o link em dois celulares, crie a sala em um e entre pelo QR Code no outro.
 
-## Já tinha a etapa 1 no ar?
+## Já tinha uma versão no ar?
 
 1. Rode o `supabase.sql` novo inteiro no SQL Editor. Ele atualiza o banco sem apagar nada.
 2. Troque os arquivos do GitHub pelos novos, **menos o seu `config.js`**, que já tem a sua chave.
@@ -33,7 +33,7 @@ Jogo de letra e palavra da Missão Ide ao Sertão. Etapas 1 e 2: salas e rodadas
 - Cada sala aceita até 30 pessoas.
 - Quem cai volta para a mesma sala pelo mesmo celular.
 - Líder fora por mais de 1 minuto: a liderança passa para quem entrou primeiro entre os conectados.
-- Encerrar apaga a sala e tudo dela. Sala parada por 2 horas também deixa de valer.
+- Encerrar fecha a sala para todos. Sala parada por 2 horas também deixa de valer.
 - Pessoa conectada que o líder tirar não volta para aquela sala. Quem já tinha caído pode voltar.
 
 ## Regras da rodada
@@ -46,4 +46,16 @@ Jogo de letra e palavra da Missão Ide ao Sertão. Etapas 1 e 2: salas e rodadas
 - Se alguém cair, o que já escreveu fica guardado.
 - Os lugares ficam no começo do `supabase.sql`. Para trocar, mude lá e rode o arquivo de novo.
 
-Pontos e votação chegam na etapa 3. Pódio e ranking, na etapa 4.
+## Votação e pontos
+
+- Depois de cada parada, a galera confere uma categoria por vez. Toda resposta começa valendo.
+- Cada pessoa pode mudar seu voto para "Não vale". Ninguém vota na própria resposta.
+- A resposta cai quando mais da metade de quem pode votar diz que não vale. Empate: vale.
+- Só conta o voto de quem está conectado.
+- Resposta única: 10 pontos. Repetida: 5. Em branco, com outra letra ou que caiu: 0. Em Jericó, tudo em dobro.
+
+## Ranking
+
+- Os pontos somam enquanto a sala existir, mesmo em várias viagens.
+- Empate no total: fica na frente quem teve mais "Cheguei!".
+- Encerrar mostra o pódio final por até 10 minutos para quem abrir o link. Depois a sala some.

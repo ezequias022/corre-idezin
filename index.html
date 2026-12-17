@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Corre, Idezin!">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <main id="app">
@@ -88,15 +88,52 @@
     <div id="cortina" class="cortina" hidden><p id="cortina-cima"></p><b id="cortina-meio"></b><p id="cortina-baixo"></p></div>
   </section>
 
-  <section id="tela-mural" class="tela" hidden>
-    <div class="cena baixa noite"><img src="img/idezin.webp" alt=""><p id="mural-fala" class="balao"></p></div>
+  <section id="tela-avaliacao" class="tela" hidden>
+    <div class="cena baixa noite"><img src="img/idezin.webp" alt=""><p id="av-fala" class="balao"></p></div>
     <div class="painel">
-      <h1 id="mural-titulo" class="titulo"></h1>
-      <div id="mural"></div>
+      <div><p class="passo"><span id="av-letra"></span><span id="av-passo"></span></p><h1 id="av-categoria" class="titulo"></h1></div>
+      <p class="nota esquerda">Não concorda com uma resposta? Toque em “Vale” pra mudar seu voto.</p>
+      <ul id="cartas"></ul>
       <div class="rodape">
-        <button id="seguir" class="botao vermelho" type="button"></button>
-        <p id="espera-seguir" class="destaque centro"></p>
-        <button id="mural-encerrar" class="botao claro encerrar" type="button">Encerrar sala</button>
+        <button id="fechar-categoria" class="botao vermelho so-lider" type="button"></button>
+        <p class="destaque centro espera"></p>
+        <button class="botao claro encerrar so-lider" type="button">Encerrar sala</button>
+        <button class="link sair" type="button">Sair da sala</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tela-placar" class="tela" hidden>
+    <div class="cena baixa noite"><img src="img/idezin.webp" alt=""><p id="placar-fala" class="balao"></p></div>
+    <div class="painel">
+      <h1 id="placar-titulo" class="titulo"></h1>
+      <ol id="placar" class="ranking"></ol>
+      <div class="rodape">
+        <button id="seguir" class="botao vermelho so-lider" type="button"></button>
+        <p class="destaque centro espera"></p>
+        <button class="botao claro encerrar so-lider" type="button">Encerrar sala</button>
+        <button class="link sair" type="button">Sair da sala</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tela-podio" class="tela" hidden>
+    <div class="cena-podio">
+      <h1 id="podio-titulo"></h1>
+      <img src="img/idezin-festa.webp" alt="Idezin comemorando de braços pra cima">
+      <ol id="degraus"></ol>
+    </div>
+    <div class="painel">
+      <p id="podio-aviso" class="destaque centro"></p>
+      <ol id="podio-resto" class="ranking"></ol>
+      <p id="ligeiro" class="ligeiro"></p>
+      <div id="viagens" class="rolagem"></div>
+      <div class="rodape">
+        <button id="continuar" class="botao vermelho so-lider" type="button">Continuar jogando</button>
+        <p class="destaque centro espera"></p>
+        <button id="voltar-sala" class="botao claro so-lider" type="button">Voltar pra sala</button>
+        <button class="botao claro encerrar so-lider" type="button">Encerrar sala</button>
+        <button id="podio-nova" class="botao vermelho" type="button">Criar nova sala</button>
         <button class="link sair" type="button">Sair da sala</button>
       </div>
     </div>
@@ -120,10 +157,10 @@
   </form>
 </dialog>
 
-<script src="config.js"></script>
+<script src="config.js?v=4"></script>
 <script src="lib/supabase.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="categorias.js"></script>
-<script src="jogo.js"></script>
+<script src="categorias.js?v=4"></script>
+<script src="jogo.js?v=4"></script>
 </body>
 </html>
