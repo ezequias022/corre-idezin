@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corre, Idezin!</title>
+<meta name="description" content="O jogo de letra e palavra da Missão Ide ao Sertão.">
+<meta name="theme-color" content="#3fb0c4">
+<meta property="og:title" content="Corre, Idezin!">
+<meta property="og:description" content="Bota teu apelido e entra na sala.">
+<link rel="icon" href="img/icone-180.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Corre, Idezin!">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="app">
+
+  <section id="tela-entrada" class="tela" hidden>
+    <div class="cena"><h1>Corre,<br>Idezin!</h1><img src="img/idezin.webp" alt="Idezin, o mascote da missão, acenando"></div>
+    <div class="painel">
+      <p id="entrada-aviso" class="destaque"></p>
+      <form id="form-entrada">
+        <label for="nome">Seu nome ou apelido</label>
+        <input id="nome" name="nome" type="text" maxlength="16" autocomplete="nickname" enterkeyhint="go" required>
+        <p id="entrada-erro" class="erro" role="alert"></p>
+        <button id="botao-entrar" class="botao vermelho" type="submit">Bora!</button>
+      </form>
+      <button id="trocar-modo" class="link" type="button">Criar outra sala</button>
+      <form id="form-codigo" hidden>
+        <label for="codigo">Já tem uma sala? Digite o código</label>
+        <div class="linha"><input id="codigo" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="off" required><button class="botao claro" type="submit">Entrar</button></div>
+        <p id="codigo-erro" class="erro" role="alert"></p>
+      </form>
+      <p class="verso">“Ide por todo o mundo” (Marcos 16:15)</p>
+    </div>
+  </section>
+
+  <section id="tela-sala" class="tela" hidden>
+    <div class="cena baixa"><img src="img/idezin.webp" alt=""><p id="fala" class="balao"></p></div>
+    <div class="painel">
+      <div class="convite">
+        <div id="qr" role="img" aria-label="QR Code para entrar na sala"></div>
+        <div><h2>Código da sala</h2><p id="sala-codigo" class="codigo"></p><button id="compartilhar" class="botao claro" type="button">Mandar o link</button></div>
+      </div>
+      <h2 id="contagem" aria-live="polite"></h2>
+      <ul id="jogadores"></ul>
+      <div class="rodape">
+        <div id="acoes-lider">
+          <fieldset class="opcoes">
+            <legend>Tempo de cada parada</legend>
+            <label><input type="radio" name="tempo" value="90"><span>1:30</span></label>
+            <label><input type="radio" name="tempo" value="120" checked><span>2:00</span></label>
+            <label><input type="radio" name="tempo" value="180"><span>3:00</span></label>
+          </fieldset>
+          <label class="chave"><input id="cabulosas" type="checkbox"><span>Letras cabulosas (K, W, X e Y)</span></label>
+          <button id="comecar" class="botao amarelo" type="button">Começar a viagem</button>
+          <button class="botao claro encerrar" type="button">Encerrar sala</button>
+        </div>
+        <p id="espera-lider" class="destaque centro"></p>
+        <button class="link sair" type="button">Sair da sala</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tela-rodada" class="tela" hidden>
+    <div id="cena-rodada" class="cena-rodada" aria-hidden="true">
+      <img class="sol" src="img/sol.svg" alt=""><img class="dunas" src="img/dunas.svg" alt="">
+      <div class="corredor"><img src="img/idezin.webp" alt=""></div>
+      <div class="placa"><b class="letra"></b></div>
+    </div>
+    <div id="barra" class="barra">
+      <b class="letra mini" aria-hidden="true"></b>
+      <div><h2 id="lugar"></h2><p id="parada"></p></div>
+      <p id="relogio" class="relogio" role="timer"></p>
+    </div>
+    <form id="form-rodada" class="painel" autocomplete="off" novalidate>
+      <p id="regra-placa" class="nota" hidden></p>
+      <div class="colunas"><h3 class="verde">Bíblicas</h3><h3 class="verm">Nossa cara</h3></div>
+      <div id="campos" class="colunas"></div>
+      <button id="cheguei" class="botao amarelo grande" type="submit">CHEGUEI!</button>
+      <p id="falta" class="nota" role="status"></p>
+      <button class="link sair" type="button">Sair da sala</button>
+    </form>
+    <div id="cortina" class="cortina" hidden><p id="cortina-cima"></p><b id="cortina-meio"></b><p id="cortina-baixo"></p></div>
+  </section>
+
+  <section id="tela-mural" class="tela" hidden>
+    <div class="cena baixa noite"><img src="img/idezin.webp" alt=""><p id="mural-fala" class="balao"></p></div>
+    <div class="painel">
+      <h1 id="mural-titulo" class="titulo"></h1>
+      <div id="mural"></div>
+      <div class="rodape">
+        <button id="seguir" class="botao vermelho" type="button"></button>
+        <p id="espera-seguir" class="destaque centro"></p>
+        <button id="mural-encerrar" class="botao claro encerrar" type="button">Encerrar sala</button>
+        <button class="link sair" type="button">Sair da sala</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tela-fim" class="tela" hidden>
+    <div class="cena"><h1 id="fim-titulo"></h1><img src="img/idezin.webp" alt="Idezin acenando"></div>
+    <div class="painel"><p id="fim-texto" class="destaque centro"></p><button id="nova-sala" class="botao vermelho" type="button">Criar nova sala</button></div>
+  </section>
+
+  <section id="tela-carregando" class="tela carregando"><img src="img/idezin.webp" alt=""><p>O Idezin tá chegando…</p></section>
+</main>
+
+<p id="faixa" class="faixa" role="status" hidden></p>
+
+<dialog id="dialogo" aria-labelledby="dialogo-titulo">
+  <form method="dialog">
+    <h2 id="dialogo-titulo"></h2><p id="dialogo-texto"></p>
+    <button id="dialogo-sim" class="botao vermelho" value="sim"></button>
+    <button class="botao claro" value="nao" autofocus>Voltar</button>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="lib/supabase.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="categorias.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>
